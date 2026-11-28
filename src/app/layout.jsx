@@ -2,11 +2,13 @@ import "./globals.css";
 import Providers from "../components/Providers";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import MotionProvider from "../components/MotionProvider";
+import { serverFetch } from "../lib/serverFetch";
 
 const BASE_URL = "https://saksham-profile.vercel.app";
 const IMAGE    = `${BASE_URL}/assets/sakshamport.jpeg`;
 
-export const metadata = {
+const defaultMetadata = {
   metadataBase: new URL(BASE_URL),
 
   title: {
@@ -83,6 +85,23 @@ export const metadata = {
   alternates: { canonical: BASE_URL },
 };
 
+export async function generateMetadata() {
+  const about = await serverFetch("/api/about");
+  const profile = about?.profile || {};
+  return {
+    ...defaultMetadata,
+    title: profile.siteTitle ? { default: profile.siteTitle, template: `%s | ${profile.siteTitle}` } : defaultMetadata.title,
+    description: profile.siteDescription || defaultMetadata.description,
+    openGraph: {
+      ...defaultMetadata.openGraph,
+      siteName: profile.siteTitle || defaultMetadata.openGraph.siteName,
+      title: profile.siteTitle || defaultMetadata.openGraph.title,
+      description: profile.siteDescription || defaultMetadata.openGraph.description,
+      images: profile.socialImage ? [profile.socialImage] : defaultMetadata.openGraph.images,
+    },
+  };
+}
+
 // ── JSON-LD structured data (Person schema) ──
 const personSchema = {
   "@context": "https://schema.org",
@@ -139,10 +158,6 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        <link
-          href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap"
-          rel="stylesheet"
-        />
         {/* Person structured data */}
         <script
           type="application/ld+json"
@@ -156,6 +171,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <Providers>
+          <MotionProvider />
           <Header />
           <main className="w-full">{children}</main>
           <Footer />

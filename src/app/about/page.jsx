@@ -1,4 +1,4 @@
-import About from "../../views/About";
+import { About } from "../../views/EditorialPages";
 import { serverFetch } from "../../lib/serverFetch";
 
 export const metadata = {

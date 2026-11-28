@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  outputFileTracingRoot: process.cwd(),
   // Skip ESLint during production builds — linting runs locally/in CI instead
   eslint: { ignoreDuringBuilds: true },
   // Skip TypeScript type-check during builds for faster deploys
@@ -11,7 +12,11 @@ const nextConfig = {
     ],
   },
   async redirects() {
-    return [{ source: "/home", destination: "/", permanent: true }];
+    return [
+      { source: "/home", destination: "/", permanent: true },
+      { source: "/skills", destination: "/expertise", permanent: true },
+      { source: "/blog", destination: "/notes", permanent: true },
+    ];
   },
   // Proxy all /api/proxy/* calls to the backend server-side.
   // The browser calls the same origin (no CORS), Next.js forwards server-to-server.

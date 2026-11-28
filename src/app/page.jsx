@@ -1,4 +1,5 @@
 import Home from "../views/Home";
+import Link from "next/link";
 import { serverFetch } from "../lib/serverFetch";
 
 export const metadata = {
@@ -10,7 +11,17 @@ export const metadata = {
 };
 
 export default async function HomePage() {
-  const raw = await serverFetch("/api/projects");
+  const [raw, about] = await Promise.all([serverFetch("/api/projects"), serverFetch("/api/about")]);
   const projects = Array.isArray(raw) ? raw.slice(0, 2) : [];
-  return <Home initialProjects={projects} />;
+  return <>
+    <Home initialProjects={projects} profile={about?.profile || {}} />
+    <nav className="site-shell site-directory" aria-label="Explore the portfolio">
+      <Link className="text-link" href="/about">About</Link>
+      <Link className="text-link" href="/expertise">Skills</Link>
+      <Link className="text-link" href="/notes">Blogs</Link>
+      <Link className="text-link" href="/gallery">Gallery</Link>
+      <Link className="text-link" href="/playground">API Playground</Link>
+      <Link className="text-link" href="/contact">Contact</Link>
+    </nav>
+  </>;
 }

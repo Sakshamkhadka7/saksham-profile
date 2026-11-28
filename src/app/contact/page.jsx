@@ -1,4 +1,5 @@
-import Contact from "../../views/Contact";
+import Contact from "../../views/EditorialContact";
+import { serverFetch } from "../../lib/serverFetch";
 
 export const metadata = {
   title: "Contact Saksham Khadka | Hire MERN Stack Developer Nepal",
@@ -8,6 +9,7 @@ export const metadata = {
   openGraph: { title: "Contact Saksham Khadka", url: "https://saksham-profile.vercel.app/contact" },
 };
 
-export default function ContactPage() {
-  return <Contact />;
+export default async function ContactPage() {
+  const about = await serverFetch("/api/about");
+  return <Contact profile={about?.profile || {}} />;
 }
