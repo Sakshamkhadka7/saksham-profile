@@ -4,9 +4,9 @@ import { useState } from "react";
 import axios from "../api/axiosInstance";
 
 const fields = [
-  ["name", "Name", "text", 100],
+  ["name", "Name", "text", 100, 2],
   ["email", "Email", "email", 254],
-  ["subject", "Subject", "text", 200],
+  ["subject", "Subject", "text", 200, 3],
 ];
 
 export default function EditorialContact({ profile }) {
@@ -27,7 +27,10 @@ export default function EditorialContact({ profile }) {
       form.reset();
       setFeedback("Message received. Thank you for getting in touch.");
     } catch (error) {
-      setFeedback(error.response?.status === 429 ? "Too many attempts. Please try again later." : "Your message could not be sent. Please retry or email me directly.");
+      const apiMessage = error.response?.data?.message;
+      setFeedback(error.response?.status === 429
+        ? "Too many attempts. Please try again later."
+        : apiMessage || "Your message could not be sent. Please retry or email me directly.");
     } finally {
       setPending(false);
     }
@@ -56,8 +59,8 @@ export default function EditorialContact({ profile }) {
         </div>
       </section>
       <form className="editorial-form" onSubmit={submit} data-reveal>
-        {fields.map(([name, label, type, length]) => <label key={name}>{label}<input required name={name} type={type} maxLength={length} autoComplete={name === "subject" ? undefined : name} /></label>)}
-        <label>Message<textarea required name="message" rows={5} maxLength={5000} /></label>
+        {fields.map(([name, label, type, length, minLength]) => <label key={name}>{label}<input required name={name} type={type} minLength={minLength} maxLength={length} autoComplete={name === "subject" ? undefined : name} /></label>)}
+        <label>Message<textarea required name="message" rows={5} minLength={10} maxLength={5000} /></label>
         <div hidden><label>Leave blank<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
         <button className="button-solid" disabled={pending}>{pending ? "Sending…" : "Send message"}</button>
         <p role="status">{feedback}</p>

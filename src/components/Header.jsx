@@ -33,7 +33,9 @@ export default function Header() {
   }}>
     <div className="site-shell header-inner">
       <Link href="/" className="brand" onClick={close}>SAKSHAM KHADKA</Link>
-      <nav className="desktop-nav" aria-label="Primary">{renderLinks()}</nav>
+      <div className="nav-shell">
+        <nav className="desktop-nav" aria-label="Primary">{renderLinks()}</nav>
+      </div>
       <span className="header-meta">Kathmandu · NP</span>
       <button type="button" ref={toggle} className="menu-toggle" aria-expanded={open}
         aria-controls="mobile-menu" aria-label={open ? "Close navigation" : "Open navigation"}
