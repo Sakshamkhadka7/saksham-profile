@@ -11,7 +11,7 @@ export const metadata = {
 };
 
 export default async function HomePage() {
-  const [raw, about] = await Promise.all([serverFetch("/api/projects"), serverFetch("/api/about")]);
+  const [raw, about] = await Promise.all([serverFetch("/api/projects", { revalidate: 60 }), serverFetch("/api/about")]);
   const projects = Array.isArray(raw) ? raw.slice(0, 2) : [];
   return <>
     <Home initialProjects={projects} profile={about?.profile || {}} />

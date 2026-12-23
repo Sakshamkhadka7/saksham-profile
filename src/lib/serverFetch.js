@@ -6,10 +6,10 @@ const BACKEND =
  * Returns the unwrapped data array/object, or null on any failure.
  * next.revalidate = 300 → cached for 5 min, then refreshed in the background.
  */
-export async function serverFetch(path, { unwrap = true } = {}) {
+export async function serverFetch(path, { unwrap = true, revalidate = 300 } = {}) {
   try {
     const res = await fetch(`${BACKEND}${path}`, {
-      next: { revalidate: 300 },
+      next: { revalidate },
     });
     if (!res.ok) return null;
     const json = await res.json();

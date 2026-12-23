@@ -10,6 +10,6 @@ export const metadata = {
 };
 
 export default async function ProjectsPage() {
-  const initialProjects = await serverFetch("/api/projects");
+  const initialProjects = await serverFetch("/api/projects", { revalidate: 60 });
   return <Projects initialProjects={initialProjects} />;
 }

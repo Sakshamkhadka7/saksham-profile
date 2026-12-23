@@ -1,17 +1,20 @@
 "use client";
 
 import Link from "next/link";
+import { externalUrl } from "../lib/externalUrl";
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 
 const fallbackProjects = [{ title: "Portfolio platform", description: "A full-stack publishing system for projects, writing, skills, and enquiries—supported by a dedicated admin workspace.", techStack: ["Next.js", "Node.js", "MongoDB"], image: "/assets/sakshamport.jpeg" }];
 
 function ProjectRow({ project, index }) {
+  const liveUrl = externalUrl(project.liveUrl);
+  const githubUrl = externalUrl(project.githubUrl);
   const copy = project.excerpt || project.description || "A selected full-stack project.";
   return <article className="project-row" data-reveal>
     <span className="project-index">{String(index + 1).padStart(2, "0")}</span>
     <div className="project-visual" data-image-reveal>{project.image ? <img src={project.image} alt={`${project.title} interface`} loading="lazy" /> : <div className="project-placeholder">{project.title?.slice(0, 1)}</div>}</div>
-    <div className="project-info"><div><h3>{project.title}</h3><p>{copy}</p><div className="project-tech">{(project.techStack || project.tags || []).join(" · ")}</div></div><div className="project-links">{project.liveUrl && <a className="text-link" href={project.liveUrl} target="_blank" rel="noreferrer">View live</a>}{project.githubUrl && <a className="text-link" href={project.githubUrl} target="_blank" rel="noreferrer">Source</a>}</div></div>
+    <div className="project-info"><div><h3>{project.title}</h3><p>{copy}</p><div className="project-tech">{(project.techStack || project.tags || []).join(" · ")}</div></div><div className="project-links">{liveUrl && <a className="text-link" href={liveUrl} target="_blank" rel="noopener noreferrer">View live</a>}{githubUrl && <a className="text-link" href={githubUrl} target="_blank" rel="noopener noreferrer">Source</a>}</div></div>
   </article>;
 }
 
